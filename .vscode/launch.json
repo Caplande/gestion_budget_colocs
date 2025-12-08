@@ -31,5 +31,16 @@
             "env": {
                 "PYTHONPATH": "${workspaceFolder}"}
         },
+        {
+            "name": "Débogueur Python : Peuplement table compte",
+            "type": "debugpy",
+            "request": "launch",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "module": "src.core.peuplement_comptes",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "PYTHONIOENCODING": "utf-8"}
+        },
     ]
 }

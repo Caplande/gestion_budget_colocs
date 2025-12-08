@@ -46,9 +46,17 @@ class Partage(Base):
     operation = relationship("Operation", back_populates="partages")
     colocataire = relationship("Colocataire", back_populates="partages")
 
+class Compte(Base):
+    __tablename__ = "comptes"
+
+    id = Column(Integer, primary_key=True)
+    code = Column(String, nullable=False)
+    libelle = Column(String, nullable=False)
+    type = Column(String, nullable=True)
+
 def creer_tables():
     # ---- Configuration de la base de données ----
-    DATABASE_URL = "postgresql+psycopg2://postgres:ton_mdp@localhost:5432/bdd?client_encoding=utf8"
+    DATABASE_URL = "postgresql+psycopg2://postgres:PO1357po@localhost:5432/bdd?client_encoding=utf8"
     global engine
     engine = create_engine(DATABASE_URL)
     Base.metadata.create_all(engine)
